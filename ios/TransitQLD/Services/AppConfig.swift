@@ -1,13 +1,12 @@
 import Foundation
 
 enum AppConfig {
-    /// Debug builds (Simulator, local dev) hit the local `wrangler dev`
-    /// server. Release builds hit the deployed production Worker.
-    static let apiBaseURL: URL = {
-        #if DEBUG
-        return URL(string: "http://localhost:8787")!
-        #else
-        return URL(string: "https://translink-qld.kedarkokate.workers.dev")!
-        #endif
-    }()
+    /// The Cloudflare Worker backend was shut down in December 2026 and there
+    /// is no API server any more. TransLinkClient is being replaced by an
+    /// on-device timetable plus TransLink's realtime feed (1.1); until then
+    /// its requests fail and screens show their error states.
+    static let apiBaseURL = URL(string: "http://localhost:8787")!
+
+    /// Privacy policy page, hosted on GitHub Pages from docs/.
+    static let privacyURL = URL(string: "https://kedarkokate.github.io/translink-qld/privacy.html")!
 }

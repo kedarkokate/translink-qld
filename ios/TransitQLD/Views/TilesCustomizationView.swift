@@ -62,7 +62,7 @@ struct TilesCustomizationView: View {
                             .foregroundStyle(.secondary)
                             .monospacedDigit()
                     }
-                    Link(destination: URL(string: "https://translink-qld.kedarkokate.workers.dev/privacy")!) {
+                    Link(destination: AppConfig.privacyURL) {
                         HStack {
                             Text("Privacy Policy")
                             Spacer()
